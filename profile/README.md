@@ -27,7 +27,7 @@ Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). I
 <table>
 <tr>
 <td width="50%" valign="top"><img src="https://github.com/indxSearch/Indx/raw/main/docs/images/console-search-preview.png" alt="Search preview: a misspelled director finds his films, with facets beside them"><br><b>Search preview</b><br><sub>Search your data the way your visitors will: "spielbreg" still finds Spielberg's films.</sub></td>
-<td width="50%" valign="top"><img src="https://github.com/indxSearch/Indx/raw/main/docs/images/console-filter-panels.png" alt="Filter panels: a field opened with its panel drawn from the data"><br><b>Filter panels</b><br><sub>Choose the filters your site shows and how each is drawn, and see them with your own data.</sub></td>
+<td width="50%" valign="top"><img src="https://github.com/indxSearch/Indx/raw/main/docs/images/console-filter-panels.png" alt="Filter panels: a field opened with its panel drawn from the data"><br><b>Filter panels</b><br><sub>Choose the filters your site shows and how each is drawn, and see them with your own data. <a href="https://github.com/indxSearch/intrface">intrface</a> draws them on your site as set here.</sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="https://github.com/indxSearch/Indx/raw/main/docs/images/console-statistics.png" alt="The Statistics section: searches over a month, top queries and top documents"><br><b>Statistics</b><br><sub>What people search for, which results they choose, and the misspelled searches Indx still answered.</sub></td>
