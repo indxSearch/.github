@@ -26,6 +26,10 @@ Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). I
 
 <table>
 <tr>
+<td width="50%" valign="top"><img src="https://github.com/indxSearch/Indx/raw/main/docs/images/console-search-preview.png" alt="Search preview: a misspelled director finds his films, with facets beside them"><br><b>Search preview</b><br><sub>Search your data the way your visitors will: "spielbreg" still finds Spielberg's films.</sub></td>
+<td width="50%" valign="top"><img src="https://github.com/indxSearch/Indx/raw/main/docs/images/console-filter-panels.png" alt="Filter panels: a field opened with its panel drawn from the data"><br><b>Filter panels</b><br><sub>Choose the filters your site shows and how each is drawn, and see them with your own data.</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src="https://github.com/indxSearch/Indx/raw/main/docs/images/console-statistics.png" alt="The Statistics section: searches over a month, top queries and top documents"><br><b>Statistics</b><br><sub>What people search for, which results they choose, and the misspelled searches Indx still answered.</sub></td>
 <td width="50%" valign="top"><img src="https://github.com/indxSearch/Indx/raw/main/docs/images/console-statistics-journeys.png" alt="Journeys from a search to chosen results and conversions"><br><b>Journeys</b><br><sub>How visits go on from a search: to a result, a conversion, or another search.</sub></td>
 </tr>
@@ -45,8 +49,6 @@ Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). I
 
 **Also in the server**
 
-- **Search preview**: search your data the way your visitors will, with typos, filters and facets.
-- **Filter panels**: set which filters your site shows and how each is drawn, and see it with your own data.
 - **Search or ask**: a question typed into the search field is answered from your records.
 - **Observr** learns from what visitors do and suggests what to change; you say yes or no.
 - **Teams** with roles, and datasets that belong to them.
