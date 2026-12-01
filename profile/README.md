@@ -1,18 +1,14 @@
 # Indx
 
-**Indx** is a search engine for JSON data, built for search as you type. The median search answers in a tenth to a fifth of a millisecond, and with typos in about one, on public datasets measured against Elasticsearch, Solr, Typesense and Meilisearch ([run the benchmarks yourself](https://github.com/indxSearch/indx-benchmarks)).
+**Indx** is a search server you host yourself: upload JSON, choose how each field is searched, and get search as you type with typo tolerance, filters, statistics and an assistant, all run from one console your whole team can use. It is built on Indx 6, a search engine that finds what people mean when they type it badly, without stemmers or per-language setup.
 
-It finds what people mean when they type it badly: exact matches first, typos right behind, compound words found by their parts, all without stemmers or per-language setup. Run it as a server with a console your whole team can use, or embed the library in your .NET application.
-
-<img width="1200" alt="A tour of the Indx console: the dataset list, status, search statistics and journeys, field configuration, the records browser and its scan report, categories, query parameters, boost rules, synonyms, and the admin views" src="https://github.com/indxSearch/Indx/raw/main/docs/images/tour.gif" />
+<img width="1200" alt="A tour of the Indx console" src="https://github.com/indxSearch/Indx/raw/main/docs/images/tour.gif" />
 
 **[Try the live demo](https://www.indx.co)**
 
 ---
 
-## Run the server
-
-[**Indx**](https://github.com/indxSearch/Indx) is a complete search server you host yourself.
+## Get started
 
 ```bash
 git clone https://github.com/indxSearch/Indx
@@ -20,25 +16,49 @@ cd Indx
 dotnet run
 ```
 
-Open `https://localhost:5001`. The first visit creates your admin account and team, and takes under a minute. There is nothing else to set up: the databases are SQLite files created for you. To try it on real data, choose **Start from a demo** and get 25,000 films to search.
+Open `https://localhost:5001`. The first visit creates your admin account and team in under a minute; the databases are SQLite files created for you. Choose **Start from a demo** for 25,000 films to search straight away.
 
 Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). It runs on any host with .NET 10, a persistent disk and a long-lived process, and is ready for Azure App Service.
 
-**What you get**
+---
 
-- **A console** for teams and datasets: field configuration, search preview, filter panels, boost and bury rules, synonyms, categories, and a records browser that finds the records missing a searched field
-- **Search or ask**: a question typed into the search field is answered from your own records
-- **Statistics** on what people search for, what they choose and how their visit goes on, and **Observr**, which learns from that and suggests what to change
-- **An HTTP API** with scoped API keys, documented at `/swagger`
-- **An MCP server** at `/mcp`, so AI agents search your data directly
-- **Live data**: insert, update and delete with the index kept in sync, and rebuilds without downtime
-- **Relevance you control**: exact and typo-tolerant matching per field, exact search for codes and names, filters, facets, vector and hybrid search
+## In the console
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="https://github.com/indxSearch/Indx/raw/main/docs/images/console-statistics.png" alt="The Statistics section: searches over a month, top queries and top documents"><br><b>Statistics</b><br><sub>What people search for, which results they choose, and the misspelled searches Indx still answered.</sub></td>
+<td width="50%" valign="top"><img src="https://github.com/indxSearch/Indx/raw/main/docs/images/console-statistics-journeys.png" alt="Journeys from a search to chosen results and conversions"><br><b>Journeys</b><br><sub>How visits go on from a search: to a result, a conversion, or another search.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="https://github.com/indxSearch/Indx/raw/main/docs/images/console-field-configuration.png" alt="Field configuration with word and pattern matching per field"><br><b>Field configuration</b><br><sub>Choose per field how it is searched: by its words, inside them, or both, with its own typo tolerance and weight.</sub></td>
+<td width="50%" valign="top"><img src="https://github.com/indxSearch/Indx/raw/main/docs/images/console-records-report.png" alt="The records scan report"><br><b>Records</b><br><sub>Browse every record, and a scan that finds the ones missing a searched field before a visitor does.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="https://github.com/indxSearch/Indx/raw/main/docs/images/console-boost-rules.png" alt="Boost rules with conditions and strengths"><br><b>Boost and bury rules</b><br><sub>Lift or lower records by their fields, on a schedule if you like.</sub></td>
+<td width="50%" valign="top"><img src="https://github.com/indxSearch/Indx/raw/main/docs/images/console-synonyms.png" alt="The synonym list"><br><b>Synonyms</b><br><sub>Words your visitors use for the words in your records.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="https://github.com/indxSearch/Indx/raw/main/docs/images/console-categories.png" alt="The category tree"><br><b>Categories</b><br><sub>Your category paths as a tree.</sub></td>
+<td width="50%" valign="top"><img src="https://github.com/indxSearch/Indx/raw/main/docs/images/admin-monitor.png" alt="The admin monitor"><br><b>The server at work</b><br><sub>What the server has been doing, for its admins.</sub></td>
+</tr>
+</table>
+
+**Also in the server**
+
+- **Search preview**: search your data the way your visitors will, with typos, filters and facets.
+- **Filter panels**: set which filters your site shows and how each is drawn, and see it with your own data.
+- **Search or ask**: a question typed into the search field is answered from your records.
+- **Observr** learns from what visitors do and suggests what to change; you say yes or no.
+- **Teams** with roles, and datasets that belong to them.
+- **Live data**: insert, update and delete with the index kept in sync; replace a whole dataset without downtime.
+- **An HTTP API** with scoped API keys, documented at `/swagger`, and an **MCP server** at `/mcp` for AI agents.
+- **Fast**: a search answers in a fraction of a millisecond ([benchmarks](https://github.com/indxSearch/indx-benchmarks)).
 
 ---
 
 ## Add search to your site
 
-[**intrface**](https://github.com/indxSearch/intrface) is the search interface for Indx: the field, filters whose counts follow every keystroke, highlights, pages, and the first page rendered on the server. Its components take your site's own look.
+[**intrface**](https://github.com/indxSearch/intrface) is the search interface for Indx: the field, filters whose counts follow every keystroke, highlights, pages, and the first page rendered on the server, in your site's own look.
 
 ```bash
 npm install @indxsearch/intrface
@@ -58,7 +78,7 @@ npm install @indxsearch/intrface
 
 ## Or embed the library
 
-The same engine as a C# class library, with no server involved.
+The same engine as a C# class library, with no server involved: [`IndxSearchLib`](https://www.nuget.org/packages/IndxSearchLib) on NuGet.
 
 ```csharp
 using Indx.Api;
@@ -78,7 +98,7 @@ engine.Index();
 var result = engine.Search(new Query("matrx", 10));
 ```
 
-[`IndxSearchLib`](https://www.nuget.org/packages/IndxSearchLib) on NuGet: `dotnet add package IndxSearchLib`. Free for production use, commercial included; a [free registration](https://license.indx.co) lifts the 100,000-record limit.
+Free for production use, commercial included; a [free registration](https://license.indx.co) lifts the 100,000-record limit.
 
 ---
 
